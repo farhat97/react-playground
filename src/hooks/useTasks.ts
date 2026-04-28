@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import type { Task } from "../components/task-card";
+import type { Task } from "../types/tasks";
 
 export function useTasks() {
-    const [tasks, setTasks] = useState<Task[]>([]);
+    const [tasksResponse, setTasksResponse] = useState<Task[]>([]);
 
     useEffect(() => {
       const timer = setTimeout(() => {
-        setTasks([
+        setTasksResponse([
           {
             id: 1,
             name: "task 1",
@@ -23,5 +23,5 @@ export function useTasks() {
       return () => clearTimeout(timer);
     }, []);
 
-    return { tasks };
+    return { tasksResponse };
 }

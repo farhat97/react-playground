@@ -1,16 +1,13 @@
+import type { Task } from "../types/tasks";
+import '../styles/task-card.css';
 
-export type Task = {
-    id: number;
-    name: string;
-    description: string;
-};
-
-export const TaskCard = ({name, description}: Task) => {
+export const TaskCard = ({id, name, description}: Task) => {
     console.log('task = ', name, description);
     return (
-        <div>
-            <span>Task Name</span>
-            <span>Task description</span>
+        <div className="task-card">
+            <span>{name}</span>
+            <br />
+            <span>{description}</span>
             <div>
                 <input type="button" value="edit" />
                 <input type="button" value="delete" />
